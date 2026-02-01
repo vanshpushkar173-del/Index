@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motu 💖 My Valentine</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffe4ec, #fff);
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .container {
+    background: #ffffff;
+    width: 90%;
+    max-width: 360px;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(255,105,180,0.3);
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff4f8b;
+    font-size: 26px;
+  }
+
+  p {
+    color: #ff7aa2;
+    font-size: 17px;
+  }
+
+  .teddy {
+    font-size: 60px;
+    margin: 10px 0;
+  }
+
+  button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .yes {
+    background: #ff4f8b;
+    color: white;
+  }
+
+  .yes:hover {
+    transform: scale(1.1);
+  }
+
+  .no {
+    background: #ffd1e1;
+    color: #ff4f8b;
+    position: relative;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: #ff4f8b;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="first">
+  <div class="teddy">🧸💕</div>
+  <h1>Hey Motu 💖</h1>
+  <p>
+    I have something very important to ask you 🥺  
+    <br><br>
+    Are you ready?
+  </p>
+  <button class="yes" onclick="next()">Yes 😍</button>
+</div>
+
+<div class="container hidden" id="second">
+  <div class="teddy">🧸💘</div>
+  <h1>Motu 😌</h1>
+  <p>
+    You make my heart smile every day 💗  
+    <br><br>
+    Will you be my Valentine? 💌
+  </p>
+  <button class="yes" onclick="accepted()">YES 🥰</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div class="container hidden" id="final">
+  <div class="teddy">🧸💖🧸</div>
+  <h1>YAYYYYY 💕</h1>
+  <p>
+    I knew it Motu 😘  
+    <br><br>
+    You’re my Valentine now and forever 💞  
+    <br><br>
+    Unlimited hugs 🤗  
+    Infinite kisses 😘  
+    Lifetime love 💖
+  </p>
+</div>
+
+<script>
+  function next() {
+    document.getElementById("first").classList.add("hidden");
+    document.getElementById("second").classList.remove("hidden");
+  }
+
+  function accepted() {
+    document.getElementById("second").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+  }
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("touchstart", moveButton);
+  noBtn.addEventListener("mouseover", moveButton);
+
+  function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+
+  setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
